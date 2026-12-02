@@ -54,9 +54,8 @@ To check a snapshot before deploying, start the whole stack (`docker compose up 
 ## Configure
 Create `infra/terraform.tfvars`:
 ```
-connect_ip = "<CIDR allowed to reach the UI, e.g. 203.0.113.4/32>"
-vpc_id     = "<VPC_ID>"
-subnet_id  = "<SUBNET_ID>"
+vpc_id    = "<VPC_ID>"
+subnet_id = "<SUBNET_ID>"
 # Optional
 # git_ref                = "main"
 # ssm_security_group_ids = ["<SG_ID>"]
@@ -76,7 +75,7 @@ terraform apply -var deployment=test
 ```
 For the full deployment use `full` in both places. Run `terraform workspace show` to check which one you are working on.
 
-`apply` uploads the dump to a new S3 bucket, then creates the instance. On first boot `scripts/setup.sh` installs Docker, downloads the dump into Redis's data directory, clones the repository at `git_ref` and runs `docker compose up -d --build`; this takes several minutes. Redis then rebuilds its search indexes from the loaded data, so search may be incomplete for a few more minutes (longer for `full`). The setup log is `/var/log/serka-setup.log` on the instance. The UI is then at the `instance_url` output (port 8080).
+`apply` uploads the dump to a new S3 bucket, then creates the instance. On first boot `scripts/setup.sh` installs Docker, downloads the dump into Redis's data directory, clones the repository at `git_ref` and runs `docker compose up -d --build`; this takes several minutes. Redis then rebuilds its search indexes from the loaded data, so search may be incomplete for a few more minutes (longer for `full`). The setup log is `/var/log/serka-setup.log` on the instance. The UI is then on port 8080; reach it through Session Manager (see [Connect](#connect)).
 
 `setup.sh` only runs on first boot. Changing it or `git_ref` replaces the instance on the next `apply`, but a new dump only re-uploads it; to load it, replace the instance too:
 ```
@@ -88,7 +87,7 @@ Open a shell with [Session Manager](https://docs.aws.amazon.com/systems-manager/
 ```
 aws ssm start-session --target <instance_id>
 ```
-If the subnet has no public IP, forward the UI port instead and open `http://localhost:8080`:
+To open the UI, forward its port and open `http://localhost:8080`:
 ```
 aws ssm start-session --target <instance_id> \
   --document-name AWS-StartPortForwardingSession \
