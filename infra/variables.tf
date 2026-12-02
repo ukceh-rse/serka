@@ -8,11 +8,6 @@ variable "deployment" {
   }
 }
 
-variable "connect_ip" {
-  description = "CIDR block allowed to reach the UI, e.g. \"203.0.113.4/32\""
-  type        = string
-}
-
 variable "vpc_id" {
   description = "Existing VPC ID where resources will be deployed"
   type        = string
