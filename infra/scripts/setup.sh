@@ -25,5 +25,7 @@ cd /opt/serka
 git checkout "${git_ref}"
 cp .env.example .env
 echo "REDIS_DATA_DIR=/opt/serka-data/redis" >> .env
+# Behind the ALB and the UI's nginx, both append to X-Forwarded-For; usage limits need the client address
+sed -i 's/^TRUSTED_PROXY_HOPS=.*/TRUSTED_PROXY_HOPS=1/' .env
 
 docker compose up -d --build
