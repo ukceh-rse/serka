@@ -105,6 +105,17 @@ resource "aws_security_group" "app" {
   }
 }
 
+resource "aws_vpc_security_group_ingress_rule" "ui_from_alb" {
+  count = var.alb_security_group_id == null ? 0 : 1
+
+  security_group_id            = aws_security_group.app.id
+  description                  = "Serka UI from the ALB"
+  from_port                    = 8080
+  to_port                      = 8080
+  ip_protocol                  = "tcp"
+  referenced_security_group_id = var.alb_security_group_id
+}
+
 resource "aws_instance" "app_server" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = local.settings.instance_type
