@@ -59,7 +59,10 @@ subnet_id = "<SUBNET_ID>"
 # Optional
 # git_ref                = "main"
 # ssm_security_group_ids = ["<SG_ID>"]
+# alb_security_group_id  = "<ALB_SG_ID>"
 ```
+Set `alb_security_group_id` to the security group of a load balancer that should reach the UI on port 8080; register the instance in the load balancer's target group on that port.
+
 If the VPC reaches Session Manager through VPC endpoints whose security group only allows listed groups, set `ssm_security_group_ids` to one of those groups so the instance can register with SSM. Find them with:
 ```
 aws ec2 describe-vpc-endpoints --filters Name=vpc-id,Values=<VPC_ID> Name=service-name,Values=com.amazonaws.eu-west-2.ssm --query 'VpcEndpoints[].Groups[].GroupId'

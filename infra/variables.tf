@@ -29,3 +29,9 @@ variable "ssm_security_group_ids" {
   type        = list(string)
   default     = []
 }
+
+variable "alb_security_group_id" {
+  description = "Security group of an existing load balancer allowed to reach the UI on port 8080"
+  type        = string
+  default     = null
+}
